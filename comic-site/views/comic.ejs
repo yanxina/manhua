@@ -1,0 +1,21 @@
+<%- include('partials/header', { title }) %>
+<div class="comic">
+	<div class="comic-header">
+		<img src="<%= comic.coverUrl || '/public/placeholder.png' %>" alt="<%= comic.title %>" />
+		<div>
+			<h1><%= comic.title %></h1>
+			<p>作者：<%= comic.author || '未知' %></p>
+			<p><%= comic.description || '' %></p>
+		</div>
+	</div>
+	<h2>章节</h2>
+	<ul>
+		<% (comic.chapters || []).forEach(ch => { %>
+			<li>
+				<a href="/read/<%= comic.id %>/<%= ch.id %>"><%= ch.title %>（<%= ch.pages.length %> 页）</a>
+			</li>
+		<% }) %>
+	</ul>
+</div>
+<%- include('partials/footer') %>
+

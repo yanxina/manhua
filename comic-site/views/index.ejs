@@ -1,0 +1,15 @@
+<%- include('partials/header', { title }) %>
+<h1>全部漫画</h1>
+<div class="grid">
+	<% (comics || []).forEach(c => { %>
+		<a class="card" href="/comic/<%= c.id %>">
+			<img src="<%= c.coverUrl || '/public/placeholder.png' %>" alt="<%= c.title %>" />
+			<div class="card-body">
+				<h3><%= c.title %></h3>
+				<p><%= c.author || '' %></p>
+			</div>
+		</a>
+	<% }) %>
+</div>
+<%- include('partials/footer') %>
+
